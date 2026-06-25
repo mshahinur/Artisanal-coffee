@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #faf7f1;
+  --color-bg-secondary: #f3e8d7;
+  --color-text: #1e1712;
+  --color-text-muted: #6f5a48;
+  --color-coffee: #4a2c1a;
+  --color-espresso: #2b1710;
+  --color-gold: #b88a44;
+  --color-cream: #fffdf7;
+  --color-border: rgba(74, 44, 26, 0.14);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-coffee: var(--color-coffee);
+  --color-espresso: var(--color-espresso);
+  --color-gold: var(--color-gold);
+  --color-cream: var(--color-cream);
+  --color-border: var(--color-border);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-cream);
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-border) 20%,
+    var(--color-border) 80%,
+    transparent
+  );
+}
+
+.label-text {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.glow-gold {
+  background: radial-gradient(
+    circle,
+    rgba(184, 138, 68, 0.18) 0%,
+    rgba(184, 138, 68, 0) 70%
+  );
+}
+
+/* Smooth anchor scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Cart drawer scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* Size pill transitions */
+button[data-size-pill] {
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
