@@ -189,15 +189,7 @@ export default function HeroSequence() {
         <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(43,23,16,0.16)_100%)]" />
 
         <div className="hero-story pointer-events-none absolute inset-0 z-20" aria-hidden="true">
-          <div className="hero-beat hero-beat-intro">
-            <p className="label-text">VELORA COFFEE</p>
-            <h1>Coffee for<br />quiet rituals.</h1>
-          </div>
-          <div className="hero-beat hero-beat-middle">
-            <p className="label-text">SIGNATURE ROAST</p>
-            <h2>Bright. Smooth.<br />Beautifully balanced.</h2>
-          </div>
-          <div className="hero-beat hero-beat-end">
+          <div className="hero-scroll-cue">
             <p className="label-text">DISCOVER THE ROAST</p>
             <span className="hero-scroll-mark">↓</span>
           </div>
