@@ -7,7 +7,7 @@ export default function Footer() {
         borderTop: "1px solid rgba(255,253,247,0.08)",
       }}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
             <p className="font-serif text-lg tracking-wide" style={{ color: "var(--color-cream)" }}>
@@ -18,7 +18,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {["Privacy", "Terms", "Contact"].map((link) => (
               <a
                 key={link}
@@ -39,7 +39,7 @@ export default function Footer() {
             color: "rgba(255,253,247,0.25)",
           }}
         >
-          © {new Date().getFullYear()} Velora Coffee. All rights reserved.
+          © {new Date().getFullYear()} Velora Coffee · Independent concept storefront.
         </div>
       </div>
     </footer>

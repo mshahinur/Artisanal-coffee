@@ -48,7 +48,7 @@ export const content = {
   },
 
   product: {
-    name: "Artisanal Coffee Beans",
+    name: "Velora Signature Roast",
     subtitle: "White Roast · 100% Arabica · Small-Batch",
     description:
       "Bright, smooth, and beautifully balanced. Our White Roast preserves the bean's natural character — a clean, light finish with floral notes and a gentle sweetness that lingers.",

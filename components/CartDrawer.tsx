@@ -32,6 +32,14 @@ export default function CartDrawer() {
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeCart();
+    };
+    if (isOpen) window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, closeCart]);
+
   return (
     <>
       {/* Overlay */}
@@ -45,6 +53,9 @@ export default function CartDrawer() {
       {/* Drawer */}
       <div
         ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
         className="fixed right-0 top-0 z-50 flex h-full flex-col"
         style={{
           width: "min(420px, 100vw)",
@@ -55,7 +66,7 @@ export default function CartDrawer() {
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between px-6 py-5"
+          className="flex items-center justify-between px-4 py-4 sm:px-6 sm:py-5"
           style={{ borderBottom: "1px solid var(--color-border)" }}
         >
           <div>
@@ -79,7 +90,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Items */}
-        <div className="flex-1 overflow-y-auto px-6 py-4">
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-4 py-20">
               <div style={{ fontSize: "2.5rem", opacity: 0.3 }}>☕</div>
@@ -97,7 +108,7 @@ export default function CartDrawer() {
               {items.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-center gap-4 rounded-2xl p-4"
+                  className="flex items-center gap-3 rounded-2xl p-3 sm:gap-4 sm:p-4"
                   style={{ background: "var(--color-bg)", border: "1px solid var(--color-border)" }}
                 >
                   {/* Coffee icon */}
@@ -116,10 +127,14 @@ export default function CartDrawer() {
                     <p className="font-sans text-xs" style={{ color: "var(--color-text-muted)" }}>
                       {item.size} · ${item.price.toFixed(2)} each
                     </p>
+                    <p className="font-sans text-xs" style={{ color: "var(--color-text-muted)" }}>
+                      {item.grind} · {item.purchase}
+                    </p>
 
                     {/* Qty controls */}
                     <div className="mt-2 flex items-center gap-2">
                       <button
+                        aria-label={`Decrease ${item.name} quantity`}
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                         className="flex h-6 w-6 items-center justify-center rounded-md border text-sm transition-colors hover:bg-[var(--color-bg-secondary)]"
                         style={{ borderColor: "var(--color-border)", color: "var(--color-coffee)" }}
@@ -128,6 +143,7 @@ export default function CartDrawer() {
                         {item.quantity}
                       </span>
                       <button
+                        aria-label={`Increase ${item.name} quantity`}
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                         className="flex h-6 w-6 items-center justify-center rounded-md border text-sm transition-colors hover:bg-[var(--color-bg-secondary)]"
                         style={{ borderColor: "var(--color-border)", color: "var(--color-coffee)" }}
@@ -157,7 +173,7 @@ export default function CartDrawer() {
         {/* Footer */}
         {items.length > 0 && (
           <div
-            className="px-6 py-5"
+            className="px-4 py-4 sm:px-6 sm:py-5"
             style={{ borderTop: "1px solid var(--color-border)" }}
           >
             <div className="mb-4 flex items-center justify-between">

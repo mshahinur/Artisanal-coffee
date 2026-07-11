@@ -45,10 +45,10 @@ export default function FeatureSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-bg-secondary py-24 sm:py-28 md:py-32"
+      className="relative bg-bg-secondary py-16 sm:py-24 md:py-32"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 text-center">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-9 text-center sm:mb-14">
           <span className="label-text">WHAT MAKES IT VELORA</span>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
@@ -56,7 +56,7 @@ export default function FeatureSection() {
             <div
               key={feature.title}
               data-feature-card
-              className="group relative rounded-2xl border border-border bg-cream/60 p-8 shadow-[0_8px_30px_rgba(74,44,26,0.08)] backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1"
+              className="group relative rounded-2xl border border-border bg-cream/60 p-6 shadow-[0_8px_30px_rgba(74,44,26,0.08)] backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 sm:p-8"
             >
               <div className="absolute right-5 top-5 h-2 w-2 rounded-full bg-gold opacity-70 transition-opacity group-hover:opacity-100" />
               <h3 className="font-serif text-xl text-espresso">

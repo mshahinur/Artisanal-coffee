@@ -32,7 +32,7 @@ export default function ProductDetails() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-bg py-24 sm:py-28 md:py-32">
+    <section ref={sectionRef} className="relative overflow-hidden bg-bg py-16 sm:py-24 md:py-32">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.07] blur-2xl"
         style={{
@@ -41,11 +41,11 @@ export default function ProductDetails() {
           backgroundPosition: "center",
         }}
       />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="mb-14">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-9 sm:mb-14">
           <span className="label-text">SIGNATURE ROAST PROFILE</span>
         </div>
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid gap-8 min-[460px]:grid-cols-2 md:grid-cols-4 md:gap-10">
           {content.productDetails.map((detail, i) => (
             <div key={detail.label} data-detail-item>
               <span className="font-serif text-4xl text-gold">

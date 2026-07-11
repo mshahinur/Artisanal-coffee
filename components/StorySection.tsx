@@ -62,7 +62,7 @@ export default function StorySection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-bg py-24 sm:py-28 md:py-32">
+    <section ref={sectionRef} className="relative overflow-hidden bg-bg py-16 sm:py-24 md:py-32">
       {/* Parallax background glow */}
       <div
         ref={glowRef}
@@ -70,23 +70,23 @@ export default function StorySection() {
         style={{ background: "radial-gradient(circle, rgba(184,138,68,0.1) 0%, transparent 70%)" }}
       />
 
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-16">
           <div ref={headlineRef} data-story-reveal>
             <span className="label-text">{content.story.label}</span>
-            <h2 className="mt-5 font-serif text-3xl leading-tight text-espresso sm:text-4xl md:text-5xl">
+            <h2 className="mt-4 font-serif text-3xl leading-tight text-espresso sm:mt-5 sm:text-4xl md:text-5xl">
               {content.story.headline}
             </h2>
             <div className="mt-6 h-px w-20 bg-gold" />
           </div>
           <div ref={paraRef} data-story-reveal className="flex items-center">
-            <p className="font-sans text-lg leading-relaxed text-text-muted">
+            <p className="font-sans text-base leading-relaxed text-text-muted sm:text-lg">
               {content.story.paragraph}
             </p>
           </div>
         </div>
       </div>
-      <div className="section-divider mt-24" />
+      <div className="section-divider mt-16 sm:mt-24" />
     </section>
   );
 }

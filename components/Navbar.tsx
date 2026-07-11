@@ -31,11 +31,14 @@ export default function Navbar() {
         borderBottom: "1px solid var(--color-border)",
       }}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <p className="border-b px-3 py-1.5 text-center font-sans text-[0.58rem] font-semibold tracking-[0.1em] sm:px-4 sm:text-[0.65rem] sm:tracking-[0.16em]" style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}>
+        CONCEPT STOREFRONT · DEMONSTRATION CHECKOUT
+      </p>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
         {/* Wordmark */}
         <a
           href="#"
-          className="font-serif text-xl tracking-wide"
+          className="font-serif text-lg tracking-wide sm:text-xl"
           style={{ color: "var(--color-espresso)" }}
         >
           Velora Coffee

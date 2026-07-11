@@ -16,6 +16,8 @@ export default function ProductSection() {
 
   const [selectedSize, setSelectedSize] = useState(product.sizes[1]); // default 500g
   const [quantity, setQuantity] = useState(1);
+  const [selectedGrind, setSelectedGrind] = useState("Whole Bean");
+  const [purchaseType, setPurchaseType] = useState("One-time");
   const [added, setAdded] = useState(false);
   const { addItem, openCart } = useCart();
 
@@ -60,12 +62,17 @@ export default function ProductSection() {
   }, []);
 
   function handleAddToCart() {
+    const unitPrice = purchaseType === "Subscribe & Save 10%"
+      ? selectedSize.price * 0.9
+      : selectedSize.price;
     for (let i = 0; i < quantity; i++) {
       addItem({
-        id: `velora-${selectedSize.label}`,
+        id: `velora-${selectedSize.label}-${selectedGrind}-${purchaseType}`,
         name: product.name,
         size: selectedSize.label,
-        price: selectedSize.price,
+        grind: selectedGrind,
+        purchase: purchaseType,
+        price: unitPrice,
       });
     }
     setAdded(true);
@@ -77,7 +84,7 @@ export default function ProductSection() {
     <section
       id="shop"
       ref={sectionRef}
-      className="relative py-24 sm:py-28 md:py-32"
+      className="relative py-16 sm:py-24 md:py-32"
       style={{ background: "var(--color-bg)" }}
     >
       {/* Soft background glow */}
@@ -89,17 +96,17 @@ export default function ProductSection() {
         }}
       />
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section label */}
-        <div className="mb-14 text-center">
+        <div className="mb-9 text-center sm:mb-14">
           <span className="label-text">THE PRODUCT</span>
         </div>
 
-        <div className="grid items-center gap-14 md:grid-cols-2 md:gap-20">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-20">
           {/* Left — Product image */}
-          <div ref={imgColRef}>
+          <div ref={imgColRef} data-product-column>
             <div
-              className="group relative overflow-hidden rounded-3xl"
+              className="group relative mx-auto max-w-xl overflow-hidden rounded-2xl sm:rounded-3xl"
               style={{
                 background: "var(--color-bg-secondary)",
                 boxShadow: "0 20px 60px rgba(74,44,26,0.12)",
@@ -117,7 +124,7 @@ export default function ProductSection() {
           </div>
 
           {/* Right — Product info */}
-          <div ref={infoColRef} className="flex flex-col gap-6">
+          <div ref={infoColRef} data-product-column className="flex flex-col gap-5 sm:gap-6">
             <div>
               <span className="label-text">SIGNATURE ROAST</span>
               <h2
@@ -156,14 +163,14 @@ export default function ProductSection() {
               <p className="mb-3 font-sans text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--color-espresso)" }}>
                 Select Size
               </p>
-              <div className="flex gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3">
                 {product.sizes.map((size) => {
                   const active = size.label === selectedSize.label;
                   return (
                     <button
                       key={size.label}
                       onClick={() => setSelectedSize(size)}
-                      className="flex flex-col items-center rounded-xl border px-5 py-3 font-sans transition-all duration-200"
+                      className="flex min-w-0 flex-col items-center rounded-xl border px-2 py-3 font-sans transition-all duration-200 sm:px-5"
                       style={{
                         borderColor: active ? "var(--color-coffee)" : "var(--color-border)",
                         background: active ? "var(--color-coffee)" : "var(--color-cream)",
@@ -180,14 +187,62 @@ export default function ProductSection() {
               </div>
             </div>
 
+            <div>
+              <p className="mb-3 font-sans text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--color-espresso)" }}>
+                Choose Grind
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {["Whole Bean", "Espresso", "Filter"].map((grind) => (
+                  <button
+                    key={grind}
+                    type="button"
+                    aria-pressed={selectedGrind === grind}
+                    onClick={() => setSelectedGrind(grind)}
+                    className="rounded-full border px-4 py-2 font-sans text-sm transition-all"
+                    style={{
+                      borderColor: selectedGrind === grind ? "var(--color-coffee)" : "var(--color-border)",
+                      background: selectedGrind === grind ? "var(--color-coffee)" : "var(--color-cream)",
+                      color: selectedGrind === grind ? "var(--color-cream)" : "var(--color-coffee)",
+                    }}
+                  >{grind}</button>
+                ))}
+              </div>
+            </div>
+
+            <fieldset>
+              <legend className="mb-3 font-sans text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--color-espresso)" }}>
+                Purchase Option
+              </legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {["One-time", "Subscribe & Save 10%"].map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={purchaseType === option}
+                    onClick={() => setPurchaseType(option)}
+                    className="rounded-xl border p-3 text-left font-sans text-sm transition-all"
+                    style={{
+                      borderColor: purchaseType === option ? "var(--color-gold)" : "var(--color-border)",
+                      background: purchaseType === option ? "var(--color-bg-secondary)" : "var(--color-cream)",
+                      color: "var(--color-espresso)",
+                    }}
+                  >
+                    <span className="block font-semibold">{option}</span>
+                    {option.startsWith("Subscribe") && <span className="mt-1 block text-xs text-text-muted">Delivered every 4 weeks · cancel anytime</span>}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
             {/* Quantity + Add to cart */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col gap-3 min-[390px]:flex-row min-[390px]:items-center min-[390px]:gap-4">
               {/* Qty */}
               <div
-                className="flex items-center overflow-hidden rounded-xl border"
+                className="flex w-full items-center justify-between overflow-hidden rounded-xl border min-[390px]:w-auto"
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <button
+                  aria-label="Decrease quantity"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   className="flex h-12 w-12 items-center justify-center font-sans text-lg transition-colors hover:bg-bg-secondary"
                   style={{ color: "var(--color-coffee)" }}
@@ -201,6 +256,7 @@ export default function ProductSection() {
                   {quantity}
                 </span>
                 <button
+                  aria-label="Increase quantity"
                   onClick={() => setQuantity((q) => q + 1)}
                   className="flex h-12 w-12 items-center justify-center font-sans text-lg transition-colors hover:bg-bg-secondary"
                   style={{ color: "var(--color-coffee)" }}
@@ -212,7 +268,7 @@ export default function ProductSection() {
               {/* Add to cart */}
               <button
                 onClick={handleAddToCart}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-3.5 font-sans font-semibold tracking-wide transition-all duration-300"
+                className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-center font-sans text-sm font-semibold tracking-wide transition-all duration-300 sm:text-base"
                 style={{
                   background: added ? "var(--color-gold)" : "var(--color-coffee)",
                   color: "var(--color-cream)",
@@ -231,7 +287,7 @@ export default function ProductSection() {
                       <line x1="3" y1="6" x2="21" y2="6" />
                       <path d="M16 10a4 4 0 0 1-8 0" />
                     </svg>
-                    Add to Cart — ${(selectedSize.price * quantity).toFixed(2)}
+                    Add to Cart — ${((purchaseType === "Subscribe & Save 10%" ? selectedSize.price * 0.9 : selectedSize.price) * quantity).toFixed(2)}
                   </>
                 )}
               </button>
@@ -249,7 +305,7 @@ export default function ProductSection() {
           </div>
         </div>
       </div>
-      <div className="section-divider mt-24" />
+      <div className="section-divider mt-16 sm:mt-24" />
     </section>
   );
 }

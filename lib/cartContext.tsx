@@ -6,6 +6,8 @@ export type CartItem = {
   id: string;
   name: string;
   size: string;
+  grind: string;
+  purchase: string;
   price: number;
   quantity: number;
 };

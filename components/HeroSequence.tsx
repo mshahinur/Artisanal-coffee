@@ -19,6 +19,15 @@ export default function HeroSequence() {
   const pendingFrameRef = useRef(0);
   const [loaded, setLoaded] = useState(0);
   const [ready, setReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,7 +79,8 @@ export default function HeroSequence() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
-    const dpr = window.devicePixelRatio || 1;
+    // High-density mobile screens can otherwise allocate an enormous canvas.
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function resizeCanvas() {
       if (!canvas || !ctx) return;
@@ -140,8 +150,8 @@ export default function HeroSequence() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=350%",
-          scrub: 3,
+          end: reducedMotion ? "+=40%" : "+=250%",
+          scrub: reducedMotion ? false : 2,
           pin: pin,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -154,7 +164,7 @@ export default function HeroSequence() {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       gctx.revert();
     };
-  }, [ready]);
+  }, [ready, reducedMotion]);
 
   const progress = Math.min(100, Math.round((loaded / TOTAL_FRAMES) * 100));
 
@@ -162,8 +172,8 @@ export default function HeroSequence() {
     <section
       id="hero-section"
       ref={sectionRef}
-      className="relative w-full"
-      style={{ height: "450vh" }}
+      className="hero-section relative w-full"
+      style={{ height: reducedMotion ? "140vh" : "350vh" }}
     >
       <div
         ref={pinRef}
@@ -175,6 +185,23 @@ export default function HeroSequence() {
           className="absolute inset-0"
           style={{ width: "100%", height: "100%", display: "block" }}
         />
+
+        <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(43,23,16,0.16)_100%)]" />
+
+        <div className="hero-story pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+          <div className="hero-beat hero-beat-intro">
+            <p className="label-text">VELORA COFFEE</p>
+            <h1>Coffee for<br />quiet rituals.</h1>
+          </div>
+          <div className="hero-beat hero-beat-middle">
+            <p className="label-text">SIGNATURE ROAST</p>
+            <h2>Bright. Smooth.<br />Beautifully balanced.</h2>
+          </div>
+          <div className="hero-beat hero-beat-end">
+            <p className="label-text">DISCOVER THE ROAST</p>
+            <span className="hero-scroll-mark">↓</span>
+          </div>
+        </div>
 
         {!ready && (
           <div
